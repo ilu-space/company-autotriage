@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoTriage — One click. Every ticket. Perfectly routed.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #0052CC;
+    --blue-dark: #003d99;
+    --blue-light: #e6f0ff;
+    --orange: #FF6B35;
+    --orange-dark: #e0521a;
+    --gray-50: #f8f9fb;
+    --gray-100: #f1f3f6;
+    --gray-200: #e2e6ed;
+    --gray-400: #9aa5b4;
+    --gray-600: #4a5568;
+    --gray-800: #1a202c;
+    --white: #ffffff;
+    --radius: 12px;
+    --radius-lg: 20px;
+    --shadow: 0 4px 20px rgba(0,82,204,0.10);
+    --shadow-lg: 0 12px 48px rgba(0,82,204,0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--gray-800);
+    background: var(--white);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  h1, h2, h3 { font-family: 'Playfair Display', serif; line-height: 1.2; }
+
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 0 24px;
+  }
+
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--blue);
+    text-decoration: none;
+  }
+
+  .nav-logo-icon {
+    width: 34px;
+    height: 34px;
+    background: var(--blue);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--gray-600);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--blue); }
+
+  .btn-nav {
+    background: var(--blue);
+    color: var(--white) !important;
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-weight: 600 !important;
+    transition: background 0.2s !important;
+  }
+
+  .btn-nav:hover { background: var(--blue-dark) !important; text-decoration: none !important; }
+
+  @media (max-width: 680px) {
+    .nav-links { display: none; }
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #001f5c 0%, #0052CC 55%, #1a73e8 100%);
+    color: var(--white);
+    padding: 100px 24px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,107,53,0.2);
+    border: 1px solid rgba(255,107,53,0.4);
+    color: #ffd5c2;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 800;
+    max-width: 780px;
+    margin: 0 auto 20px;
+    color: var(--white);
+  }
+
+  .hero h1 span { color: #FF6B35; }
+
+  .hero-tagline {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: rgba(255,255,255,0.80);
+    max-width: 580px;
+    margin: 0 auto 16px;
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.72);
+    max-width: 620px;
+    margin: 0 auto 44px;
+    line-height: 1.7;
+  }
+
+  .hero-cta-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--orange);
+    color: var(--white);
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 14px 32px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    background: var(--orange-dark);
+    transform: translateY(-1px);
+    text-decoration: none;
+    color: var(--white);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--white);
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 13px 28px;
+    border-radius: 10px;
+    border: 2px solid rgba(255,255,255,0.4);
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-ghost:hover {
+    border-color: rgba(255,255,255,0.8);
+    background: rgba(255,255,255,0.08);
+    text-decoration: none;
+    color: var(--white);
+  }
+
+  .hero-visual {
+    margin-top: 64px;
+    max-width: 820px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+  }
+
+  .hero-panel {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    text-align: left;
+    backdrop-filter: blur(6px);
+  }
+
+  .panel-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+
+  .panel-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-red { background: #ff5f57; }
+  .dot-yellow { background: #febc2e; }
+  .dot-green { background: #28c840; }
+
+  .panel-title {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.8rem;
+    font-family: 'Inter', monospace;
+    margin-left: 8px;
+  }
+
+  .ticket-rows { display: flex; flex-direction: column; gap: 10px; }
+
+  .ticket-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.82rem;
+  }
+
+  .ticket-id { color: #7ab8ff; font-weight: 600; min-width: 80px; font-family: monospace; }
+  .ticket-desc { color: rgba(255,255,255,0.75); flex: 1; }
+  .ticket-badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+  .badge-ai { background: rgba(255,107,53,0.25); color: #ffb08a; }
+  .badge-done { background: rgba(40,200,80,0.2); color: #72e88a; }
+
+  .panel-action {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .panel-count { color: rgba(255,255,255,0.55); font-size: 0.82rem; }
+  .panel-count span { color: #FF6B35; font-weight: 700; }
+
+  .btn-ok {
+    background: #FF6B35;
+    color: white;
+    border: none;
+    padding: 9px 28px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+  }
+
+  /* PROBLEM STRIP */
+  .problem-strip {
+    background: var(--gray-50);
+    border-top: 1px solid var(--gray-200);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 52px 24px;
+    text-align: center;
+  }
+
+  .problem-strip-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .problem-strip h2 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    color: var(--gray-800);
+    margin-bottom: 16px;
+  }
+
+  .problem-strip p {
+    font-size: 1.05rem;
+    color: var(--gray-600);
+    max-width: 700px;
+    margin: 0 auto 40px;
+    line-height: 1.75;
+  }
+
+  .pain-points {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .pain-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    text-align: center;
+  }
+
+  .pain-icon { font-size: 1.8rem; margin-bottom: 10px; }
+
+  .pain-card h4 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--gray-800);
+    margin-bottom: 6px;
+  }
+
+  .pain-card p { font-size: 0.84rem; color: var(--gray-600); line-height: 1.55; }
+
+  /* FEATURES */
+  .features {
+    padding: 96px 24px;
+    background: var(--white);
+  }
+
+  .section-label {
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    color: var(--gray-800);
+    margin-bottom: 14px;
+  }
+
+  .section-sub {
+    text-align: center;
+    font-size: 1rem;
+    color: var(--gray-600);
+    max-width: 580px;
+    margin: 0 auto 60px;
+    line-height: 1.7;
+  }
+
+  .features-grid {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px;
+  }
+
+  .feature-card {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    padding: 32px 28px;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+
+  .feature-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-3px);
+  }
+
+  .feature-icon {
+    width: 52px;
+    height: 52px;
+    background: var(--blue-light);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 18px;
+  }
+
+  .feature-card h3 {
+    font-size: 1.15rem;
+    color: var(--gray-800);
+    margin-bottom: 10px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+  }
+
+  .feature-card p { font-size: 0.9rem; color: var(--gray-600); line-height: 1.65; }
+
+  /* HOW IT WORKS */
+  .how-it-works {
+    background: linear-gradient(180deg, var(--gray-50) 0%, var(--white) 100%);
+    padding: 96px 24px;
+  }
+
+  .steps-container {
+    max-width: 960px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0;
+    position: relative;
+  }
+
+  .steps-container::before {
+    content: '';
+    position: absolute;
+    top: 36px;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--blue) 0%, var(--orange) 100%);
+    z-index: 0;
+  }
+
+  @media (max-width: 700px) {
+    .steps-container::before { display: none; }
+    .steps-container { gap: 24px; }
+  }
+
+  .step {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 0 16px;
+  }
+
+  .step-num {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: var(--white);
+    font-size: 1.4rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    box-shadow: 0 0 0 6px var(--white), 0 0 0 8px var(--blue-light);
+    font-family: 'Playfair Display', serif;
+  }
+
+  .step:nth-child(even) .step-num { background: var(--orange); box-shadow: 0 0 0 6px var(--white), 0 0 0 8px rgba(255,107,53,0.15); }
+
+  .step h4 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--gray-800);
+    margin-bottom: 8px;
+  }
+
+  .step p { font-size: 0.85rem; color: var(--gray-600); line-height: 1.6; }
+
+  /* STACK / INTEGRATIONS */
+  .integrations {
+    background: var(--white);
+    padding: 72px 24px;
+    border-top: 1px solid var(--gray-200);
+  }
+
+  .integrations-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 64px;
+    flex-wrap: wrap;
+  }
+
+  .integrations-text { flex: 1; min-width: 260px; }
+
+  .integrations-text h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    color: var(--gray-800);
+    margin-bottom: 16px;
+  }
+
+  .integrations-text p {
+    font-size: 0.95rem;
+    color: var(--gray-600);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .stack-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .stack-chip {
+    background: var(--blue-light);
+    color: var(--blue);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 100px;
+    border: 1px solid rgba(0,82,204,0.15);
+  }
+
+  .integrations-visual {
+    flex: 1;
+    min-width: 260px;
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    padding: 32px 24px;
+  }
+
+  .flow-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 0.85rem;
+  }
+
+  .flow-box {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-weight: 600;
+    color: var(--gray-800);
+    white-space: nowrap;
+  }
+
+  .flow-arrow { color: var(--blue); font-size: 1.1rem; font-weight: 700; }
+  .flow-box.highlight { background: var(--blue); color: var(--white); border-color: var(--blue); }
+  .flow-box.accent { background: var(--orange); color: var(--white); border-color: var(--orange); }
+
+  /* PRICING */
+  .pricing {
+    background: var(--gray-50);
+    padding: 96px 24px;
+    border-top: 1px solid var(--gray-200);
+  }
+
+  .pricing-grid {
+    max-width: 960px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+  }
+
+  .pricing-card {
+    background: var(--white);
+    border: 2px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    padding: 36px 32px;
+    position: relative;
+    transition: box-shadow 0.2s;
+  }
+
+  .pricing-card:hover { box-shadow: var(--shadow-lg); }
+
+  .pricing-card.featured {
+    border-color: var(--blue);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .featured-badge {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--blue);
+    color: var(--white);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 16px;
+    border-radius: 100px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .pricing-tier {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gray-400);
+    margin-bottom: 10px;
+  }
+
+  .pricing-price {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: var(--gray-800);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .pricing-price sup { font-size: 1.2rem; vertical-align: top; margin-top: 8px; font-weight: 600; }
+  .pricing-cadence { font-size: 0.85rem; color: var(--gray-400); margin-bottom: 20px; }
+
+  .pricing-divider { border: none; border-top: 1px solid var(--gray-200); margin: 20px 0; }
+
+  .pricing-features { list-style: none; margin-bottom: 28px; }
+
+  .pricing-features li {
+    font-size: 0.88rem;
+    color: var(--gray-600);
+    padding: 6px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.5;
+  }
+
+  .pricing-features li::before {
+    content: '✓';
+    color: var(--blue);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .pricing-features.featured-list li::before { color: var(--blue); }
+
+  .btn-pricing {
+    display: block;
+    text-align: center;
+    width: 100%;
+    padding: 13px 24px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border: 2px solid var(--blue);
+    background: transparent;
+    color: var(--blue);
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+
+  .btn-pricing:hover {
+    background: var(--blue);
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .btn-pricing.btn-filled {
+    background: var(--blue);
+    color: var(--white);
+  }
+
+  .btn-pricing.btn-filled:hover {
+    background: var(--blue-dark);
+    border-color: var(--blue-dark);
+  }
+
+  .pricing-note {
+    text-align: center;
+    margin-top: 32px;
+    font-size: 0.85rem;
+    color: var(--gray-400);
+  }
+
+  /* FAQ */
+  .faq {
+    background: var(--white);
+    padding: 96px 24px;
+  }
+
+  .faq-list {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--gray-200);
+  }
+
+  .faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 22px 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gray-800);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    line-height: 1.4;
+  }
+
+  .faq-question:hover { color: var(--blue); }
+
+  .faq-chevron {
+    color: var(--blue);
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+
+  .faq-answer {
+    display: none;
+    padding-bottom: 20px;
+    font-size: 0.93rem;
+    color: var(--gray-600);
+    line-height: 1.75;
+  }
+
+  .faq-answer.open { display: block; }
+  .faq-chevron.rotated { transform: rotate(180deg); }
+
+  /* CTA / SIGNUP */
+  .signup-section {
+    background: linear-gradient(135deg, #001f5c 0%, #0052CC 60%, #1a73e8 100%);
+    padding: 96px 24px;
+    text-align: center;
+    color: var(--white);
+  }
+
+  .signup-section h2 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  .signup-section p {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.75);
+    max-width: 540px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+  }
+
+  .signup-form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .signup-form input[type="email"] {
+    flex: 1;
+    min-width: 240px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    border: none;
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+  }
+
+  .signup-form button {
+    background: var(--orange);
+    color: var(--white);
+    border: none;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+
+  .signup-form button:hover { background: var(--orange-dark); }
+
+  .signup-trust {
+    margin-top: 20px;
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--gray-800);
+    color: var(--gray-400);
+    padding: 40px 24px;
+    text-align: center;
+  }
+
+  .footer-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .footer-logo {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .footer-tagline {
+    font-size: 0.85rem;
+    color: var(--gray-400);
+    margin-bottom: 28px;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+    list-style: none;
+  }
+
+  .footer-links a {
+    color: var(--gray-400);
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--white); }
+
+  .footer-copy {
+    font-size: 0.8rem;
+    color: var(--gray-400);
+    line-height: 1.7;
+  }
+
+  .footer-copy a { color: var(--gray-400); text-decoration: underline; }
+  .footer-copy a:hover { color: var(--white); }
+
+  /* UTILITIES */
+  .container { max-width: 1080px; margin: 0 auto; }
+
+  .text-orange { color: var(--orange); }
+  .text-blue { color: var(--blue); }
+
+  @media (max-width: 600px) {
+    .hero { padding: 72px 20px 60px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .integrations-inner { flex-direction: column; gap: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">⚡</div>
+      AutoTriage
+    </a>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#signup" class="btn-nav">Request Access</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🚀 Now available for Jira Cloud &amp; Server</div>
+  <h1>Stop Routing Tickets<br><span>Manually. Forever.</span></h1>
+  <p class="hero-tagline">"One click. Every ticket. Perfectly routed."</p>
+  <p class="hero-desc">AutoTriage is an AI-powered Jira panel that reads your tickets and automatically reassigns them to the right team or facility — eliminating hours of manual triage from your operations team every single day.</p>
+  <div class="hero-cta-group">
+    <a href="#signup" class="btn-primary">Request Early Access</a>
+    <a href="#how-it-works" class="btn-ghost">See How It Works</a>
+  </div>
+
+  <!-- Simulated UI Panel -->
+  <div class="hero-visual">
+    <div class="hero-panel">
+      <div class="panel-header">
+        <div class="panel-dot dot-red"></div>
+        <div class="panel-dot dot-yellow"></div>
+        <div class="panel-dot dot-green"></div>
+        <span class="panel-title">AutoTriage Panel — Jira Service Management</span>
+      </div>
+      <div class="ticket-rows">
+        <div class="ticket-row">
+          <span class="ticket-id">IT-4821</span>
+          <span class="ticket-desc">Network outage — Building 3, 4th Floor</span>
+          <span class="ticket-badge badge-ai">🧠 → Facilities-NOC</span>
+        </div>
+        <div class="ticket-row">
+          <span class="ticket-id">IT-4822</span>
+          <span class="ticket-desc">Printer offline — HR Department, NYC HQ</span>
+          <span class="ticket-badge badge-ai">🧠 → Desktop-NYC</span>
+        </div>
+        <div class="ticket-row">
+          <span class="ticket-id">IT-4823</span>
+          <span class="ticket-desc">VPN access request — new onboarding</span>
+          <span class="ticket-badge badge-done">✓ Routed</span>
+        </div>
+        <div class="ticket-row">
+          <span class="ticket-id">IT-4824</span>
+          <span class="ticket-desc">Server room temperature alert — DC-West</span>
+          <span class="ticket-badge badge-ai">🧠 → Infra-West</span>
+        </div>
+      </div>
+      <div class="panel-action">
+        <span class="panel-count"><span>3 tickets</span> ready for bulk reassignment</span>
+        <button class="btn-ok">✓ OK — Reassign All</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM STRIP -->
+<section class="problem-strip">
+  <div class="problem-strip-inner">
+    <h2>Your team is losing hours to a task a machine can do.</h2>
+    <p>In high-volume IT operations, ticket routing is invisible grunt work — but it blocks the entire pipeline. Every minute spent manually reading, classifying, and reassigning tickets is a minute not spent resolving them.</p>
+    <div class="pain-points">
+      <div class="pain-card">
+        <div class="pain-icon">⏱️</div>
+        <h4>Hours Wasted Daily</h4>
+        <p>Ops teams at mid-large enterprises spend a significant part of each shift just deciding where tickets should go.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">🔀</div>
+        <h4>Misrouted Tickets</h4>
+        <p>Manual routing leads to wrong-team assignments, duplicate handling, and SLA breaches — every single day.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">🔄</div>
+        <h4>Context Switching</h4>
+        <p>Routing requires jumping between Jira, internal portals, and team directories — fragmenting focus and slowing throughput.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">📉</div>
+        <h4>No Audit Trail</h4>
+        <p>Manual processes leave no structured record of routing decisions — making reporting and accountability difficult.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <p class="section-label">What AutoTriage Does</p>
+  <h2 class="section-title">Everything your ops team needs to<br>route at machine speed</h2>
+  <p class="section-sub">Six purpose-built capabilities that slot directly into your Jira workflow and start eliminating manual work from day one.</p>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🧠</div>
+      <h3>AI-Powered Ticket Reading</h3>
+      <p>Automatically analyzes Jira ticket titles, descriptions, and metadata using NLP to determine the correct facility or team for reassignment — no manual review needed.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <h3>One-Click Bulk Reassignment</h3>
+      <p>Process your entire reassignment queue instantly. Review AI suggestions and click 'OK' once to reassign all approved tickets to their designated facilities simultaneously.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔌</div>
+      <h3>Seamless Jira Integration</h3>
+      <p>Embeds directly as a panel inside your Jira instance — no context switching, no separate dashboards. Works where your team already works.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔐</div>
+      <h3>Secure Portal Bridge</h3>
+      <p>Connects to your internal site via cookie-based authentication, pulling real-time data from your existing portals to inform routing decisions without compromising security.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🗺️</div>
+      <h3>Facility Mapping Engine</h3>
+      <p>Configure and train the AI on your organization's facility structure, team capabilities, and routing rules. The system learns and improves accuracy over time.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <h3>Audit Trail &amp; Reporting</h3>
+      <p>Full visibility into every automated reassignment — who approved it, where it was routed, and why. Exportable reports for compliance and performance tracking.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works" id="how-it-works">
+  <p class="section-label">How It Works</p>
+  <h2 class="section-title">From inbox to routed — in seconds</h2>
+  <p class="section-sub">AutoTriage fits into your existing Jira workflow with zero process change required for your team.</p>
+
+  <div class="steps-container">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h4>Install the Panel</h4>
+      <p>Add AutoTriage as a Jira panel. Connects to your instance in minutes via standard Jira app authentication.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h4>Map Your Facilities</h4>
+      <p>Configure your facility structure, team names, and routing rules. The AI learns your org's specific logic.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h4>AI Reads &amp; Suggests</h4>
+      <p>AutoTriage reads incoming tickets and surfaces its routing suggestion alongside each one — with reasoning.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h4>One Click — Done</h4>
+      <p>Approve the queue and click OK once. Every ticket routes to the right team. Your SLA clock starts ticking immediately.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INTEGRATIONS / STACK FIT -->
+<section class="integrations" id="integrations">
+  <div class="integrations-inner">
+    <div class="integrations-text">
+      <p class="section-label" style="text-align:left;">Fits Your Stack</p>
+      <h2>Built for how IT ops teams actually work</h2>
+      <p>AutoTriage lives inside Jira — the tool your team already uses. It bridges your Jira instance with your internal facility portals via secure cookie-based authentication, so you're not managing yet another standalone dashboard.</p>
+      <p>No data exports. No separate logins. No workflow changes. Just smarter routing from inside the tool you already trust.</p>
+      <div class="stack-chips">
+        <span class="stack-chip">Jira Cloud</span>
+        <span class="stack-chip">Jira Server</span>
+        <span class="stack-chip">Jira Data Center</span>
+        <span class="stack-chip">Internal Facility Portals</span>
+        <span class="stack-chip">Cookie-based Auth</span>
+        <span class="stack-chip">REST API</span>
+      </div>
+    </div>
+    <div class="integrations-visual">
+      <p style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--gray-400);margin-bottom:20px;">Routing Data Flow</p>
+      <div class="flow-row">
+        <div class="flow-box">Jira Ticket</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box highlight">AutoTriage AI</div>
+      </div>
+      <div class="flow-row" style="padding-left:20px;">
+        <div class="flow-arrow" style="transform:rotate(90deg)">↓</div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-box">Internal Portal</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box highlight">Facility Data</div>
+      </div>
+      <div class="flow-row" style="padding-left:20px;">
+        <div class="flow-arrow" style="transform:rotate(90deg)">↓</div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-box accent">✓ Reassigned</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box">Right Team</div>
+      </div>
+      <p style="font-size:0.78rem;color:var(--gray-400);margin-top:16px;">All data stays within your secure environment.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <p class="section-label">Transparent Pricing</p>
+  <h2 class="section-title">Simple plans for operations teams</h2>
+  <p class="section-sub">No per-seat surprises. Plans are sized for the volume of tickets your team actually processes.</p>
+
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="pricing-tier">Starter</div>
+      <div class="pricing-price"><sup>$</sup>199</div>
+      <div class="pricing-cadence">per month, billed annually</div>
+      <hr class="pricing-divider">
+      <ul class="pricing-features">
+        <li>Up to 1,000 AI-routed tickets/mo</li>
+        <li>1 Jira project connected</li>
+        <li>Up to 10 facility destinations</li>
+        <li>Bulk reassignment panel</li>
+        <li>Basic audit log (90-day retention)</li>
+        <li>Email support</li>
+      </ul>
+      <a href="#signup" class="btn-pricing">Get Started</a>
+    </div>
+
+    <div class="pricing-card featured">
+      <div class="featured-badge">Most Popular</div>
+      <div class="pricing-tier">Professional</div>
+      <div class="pricing-price"><sup>$</sup>499</div>
+      <div class="pricing-cadence">per month, billed annually</div>
+      <hr class="pricing-divider">
+      <ul class="pricing-features featured-list">
+        <li>Up to 5,000 AI-routed tickets/mo</li>
+        <li>Up to 5 Jira projects connected</li>
+        <li>Unlimited facility destinations</li>
+        <li>Facility Mapping Engine + AI training</li>
+        <li>Full audit trail (1-year retention)</li>
+        <li>Exportable compliance reports</li>
+        <li>Secure portal bridge (cookie auth)</li>
+        <li>Priority support + onboarding call</li>
+      </ul>
+      <a href="#signup" class="btn-pricing btn-filled">Get Started</a>
+    </div>
+
+    <div class="pricing-card">
+      <div class="pricing-tier">Enterprise</div>
+      <div class="pricing-price" style="font-size:1.8rem;padding-top:8px;">Custom</div>
+      <div class="pricing-cadence">volume-based, annual contract</div>
+      <hr class="pricing-divider">
+      <ul class="pricing-features">
+        <li>Unlimited ticket volume</li>
+        <li>Unlimited Jira projects</li>
+        <li>Dedicated AI model fine-tuning</li>
+        <li>SSO &amp; advanced security controls</li>
+        <li>SLA-backed uptime guarantee</li>
+        <li>Dedicated account manager</li>
+        <li>Custom integrations available</li>
+        <li>On-premises / data-center options</li>
+      </ul>
+      <a href="#signup" class="btn-pricing">Talk to Us</a>
+    </div>
+  </div>
+
+  <p class="pricing-note">All plans include a 14-day free trial. No credit card required to start. Annual pricing shown — monthly billing available at a small premium.</p>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <p class="section-label">FAQ</p>
+  <h2 class="section-title" style="text-align:center;margin-bottom:14px;">Honest answers to the questions<br>ops leads actually ask</h2>
+  <p class="section-sub">We know you're skeptical. Here's what you probably want to know before you demo this.</p>
+
+  <div class="faq-list">
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFAQ(this)">
+        How accurate is the AI routing? What happens when it's wrong?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        The AI's accuracy improves over time as you train the Facility Mapping Engine with your org's specific structure and language. For new deployments, accuracy will be high on well-described tickets and lower on vague or edge-case tickets. That's exactly why the UI surfaces suggestions for human review before execution — your team sees every recommendation before clicking OK. You stay in control. The more feedback you give the system (approvals, overrides, corrections), the more accurate it becomes.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFAQ(this)">
+        Where does our ticket data go? Who can see it?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        AutoTriage processes ticket content only within the scope of your authenticated Jira session. We do not store ticket descriptions or details on our servers beyond what's necessary to generate a routing suggestion in real time. Your internal portal connections use cookie-based authentication that stays within your session — we don't store or proxy your credentials. Enterprise customers can request on-premises deployment options where all processing stays within your own infrastructure.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFAQ(this)">
+        How long does setup take? Does it require IT involvement?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        For Jira Cloud, installation is done via the Atlassian Marketplace — your Jira admin can install and authenticate in under 15 minutes. Configuring your initial Facility Mapping (adding teams, facilities, and routing rules) takes 30–60 minutes depending on your org's complexity. We provide a guided onboarding call on Professional and Enterprise plans. Your IT team does not need to provision any new infrastructure unless you choose an on-premises Enterprise deployment.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFAQ(this)">
+        We have a very specific internal portal. Can AutoTriage connect to it?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        The Secure Portal Bridge is designed to connect to internal web-based portals using cookie-based session authentication — the same way a logged-in browser would access it. This works with most standard internal web portals. If your portal uses a non-standard authentication mechanism, we'll assess compatibility during your onboarding call. Enterprise customers can also request custom connector development as part of their contract.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFAQ(this)">
+        We already have some manual routing rules in Jira. Will this conflict?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        AutoTriage is designed to complement, not replace, your existing Jira automation rules. It operates as a human-in-the-loop suggestion layer — it surfaces recommendations, but a team member approves the bulk action before any ticket is moved. You can configure it to skip tickets that have already been routed by your existing rules, and you can override any individual suggestion before approving the queue.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFAQ(this)">
+        Is this just a rules engine with a fancy label, or is it actually AI?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        Fair question. AutoTriage uses NLP (natural language processing) to understand the meaning and context of ticket descriptions, not just keyword matching. A keyword rule will miss "the projector in conference room B won't connect" as an AV-Facilities ticket unless you've explicitly defined every variant. The NLP layer understands intent and context, which means it handles the long tail of ticket language that rule engines consistently miss. You can also layer explicit routing rules on top of the AI for your known high-volume patterns.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFAQ(this)">
+        What does "early access" mean — is this production-ready?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        We're currently onboarding a limited cohort of early-access customers to validate the product in real enterprise environments before broad release. Early-access customers get direct access to the founding team, influence over the roadmap, and preferential pricing locked in at signup. If your team processes a high volume of Jira tickets daily and you're willing to give honest feedback, you're exactly who we want to work with right now.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA / SIGNUP -->
+<section class="signup-section" id="signup">
+  <h2>Stop triaging. Start resolving.</h2>
+  <p>Join the early-access cohort. We're onboarding a small number of enterprise IT ops teams right now — and working directly with each one to get the setup right.</p>
+  <form class="signup-form">
+    <input type="email" placeholder="your@company.com" required>
+    <button type="submit">Request Access →</button>
+  </form>
+  <p class="signup-trust">No credit card. No obligation. Direct response from the AutoTriage team within one business day.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">⚡ AutoTriage</div>
+    <div class="footer-tagline">One click. Every ticket. Perfectly routed.</div>
+    <ul class="footer-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#signup">Request Access</a></li>
+    </ul>
+    <div class="footer-copy">
+      &copy; <span class="year"></span> AutoTriage. All rights reserved.<br>
+      Powered by <a href="https://madmantra.com" target="_blank" rel="noopener">MadMantra</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.year').forEach(function(e) {
+    e.textContent = new Date().getFullYear();
+  });
+
+  function toggleFAQ(btn) {
+    var answer = btn.nextElementSibling;
+    var chevron = btn.querySelector('.faq-chevron');
+    var isOpen = answer.classList.contains('open');
+
+    document.querySelectorAll('.faq-answer.open').forEach(function(el) {
+      el.classList.remove('open');
+    });
+    document.querySelectorAll('.faq-chevron.rotated').forEach(function(el) {
+      el.classList.remove('rotated');
+    });
+
+    if (!isOpen) {
+      answer.classList.add('open');
+      chevron.classList.add('rotated');
+    }
+  }
+</script>
+
+<script>
+  document.querySelectorAll('form').forEach(function(form) {
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var email = form.querySelector('input[type="email"]').value;
+      fetch('https://api.madmantra.app/api/landing/autotriage/signup', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({email: email})
+      }).then(function() {
+        form.innerHTML = '<p style="padding:12px;color:green;font-weight:600">Thanks! We will be in touch.</p>';
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
